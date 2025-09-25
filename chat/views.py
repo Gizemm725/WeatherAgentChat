@@ -18,7 +18,7 @@ OPENROUTER_KEY = config("OPENROUTER_KEY")
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 OPENROUTER_EMBEDDING_URL = "https://openrouter.ai/api/v1/embeddings"
 
-print("OPENROUTER_KEY:", OPENROUTER_KEY)
+
 
 # OpenRouter üzerinden embedding al
 def get_embedding(text):

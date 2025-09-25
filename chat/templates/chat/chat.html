@@ -1,0 +1,76 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WeatherChat | Hava Durumu Sohbeti</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'chat/styles.css' %}">
+</head>
+<body>
+  <div class="page-bg"></div>
+  <main class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">☀️</div>
+        <div class="titles">
+          <h1>WeatherChat</h1>
+          <p class="subtitle">AI Weather Chat</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="themeToggle" class="btn ghost" title="Tema Değiştir">🎨</button>
+        <button id="clearChat" class="btn" title="Sohbeti Temizle">Temizle</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="weather-card">
+        <div class="weather-left">
+          <div class="temp" id="weatherTemp">--°</div>
+          <div class="condition" id="weatherCondition">Yükleniyor...</div>
+        </div>
+        <div class="weather-right">
+          <div class="mini stat">
+            <span>💧</span>
+            <span>Nem</span>
+            <strong id="weatherHumidity">--%</strong>
+          </div>
+          <div class="mini stat">
+            <span>🍃</span>
+            <span>Rüzgar</span>
+            <strong id="weatherWind">-- m/s</strong>
+          </div>
+          <div class="mini stat">
+            <span>🌡️</span>
+            <span>Hissedilen</span>
+            <strong id="weatherFeels">--°</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chat">
+      <div id="messages" class="messages" aria-live="polite"></div>
+      <form id="chatForm" class="input-row" autocomplete="off">
+        <div class="input-group">
+          <input id="messageInput" type="text" minlength="1" maxlength="500" placeholder="Hava durumu hakkında sorunu yaz... (örn: İstanbul'da hafta sonu yağmur var mı?)" />
+          <button type="submit" class="btn primary">Gönder</button>
+        </div>
+        <div class="hints">
+          <button type="button" class="hint">Bugün şemsiye taşımalı mıyım?</button>
+          <button type="button" class="hint">Yarın rüzgar şiddetli mi?</button>
+          <button type="button" class="hint">Hafta sonu piknik için uygun mu?</button>
+        </div>
+      </form>
+    </section>
+
+    <footer class="footer"></footer>
+  </main>
+
+  <script src="{% static 'chat/app.js' %}"></script>
+</body>
+</html>

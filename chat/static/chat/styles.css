@@ -1,0 +1,142 @@
+:root{
+  --blue: #6fb7ff;         /* pastel mavi */
+  --blue-ink: #0b3d60;     /* koyu mavi yazı */
+  --white: #ffffff;        /* beyaz */
+  --yellow: #ffe38f;       /* pastel sarı */
+  --brown: #b08b6b;        /* pastel kahverengi */
+  --green: #a9d6a3;        /* pastel yeşil */
+  --bg: #f6f9fc;           /* açık gri mavi arka plan */
+  --shadow: 0 10px 30px rgba(11,61,96,0.12);
+  --radius: 16px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: var(--blue-ink);
+  background: linear-gradient(180deg, #f9fbff, #f3f8ff 40%, #f8fbff);
+}
+
+.page-bg{
+  position: fixed; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(1200px 600px at -20% -20%, rgba(111,183,255,0.20), transparent 60%),
+    radial-gradient(1000px 500px at 120% -10%, rgba(169,214,163,0.22), transparent 60%),
+    radial-gradient(800px 400px at 50% 120%, rgba(255,227,143,0.20), transparent 60%);
+  filter: blur(1px);
+}
+
+.container{
+  position: relative;
+  margin: 24px auto;
+  padding: 20px;
+  max-width: 980px;
+}
+
+.header{
+  display:flex; align-items:center; justify-content:space-between;
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+}
+.brand{display:flex; gap:12px; align-items:center}
+.logo{font-size:28px}
+.titles h1{margin:0; font-size:20px}
+.titles .subtitle{margin:2px 0 0; font-size:12px; opacity:.7}
+
+.actions{display:flex; gap:8px}
+.btn{
+  border:none; cursor:pointer; border-radius: 12px; padding:10px 14px;
+  background: var(--blue);
+  color:#053154; font-weight:600; box-shadow: var(--shadow);
+}
+.btn.ghost{ background: transparent; border:1px solid rgba(11,61,96,0.15)}
+.btn.primary{ background: linear-gradient(180deg, var(--blue), #59a9ff); color:#083c61 }
+.btn:active{ transform: translateY(1px) }
+
+.hero{ margin: 18px 0 14px }
+.weather-card{
+  display:flex; gap:12px; align-items:center; justify-content:space-between;
+  background: linear-gradient(135deg, #ffffff, #fbfeff);
+  border:1px solid rgba(11,61,96,0.08);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+.weather-left .temp{ font-size:44px; font-weight:700 }
+.weather-left .condition{ margin-top:4px; opacity:.75 }
+.weather-right{ display:flex; gap:12px }
+.mini{ background:#fff; border:1px solid rgba(11,61,96,0.08); border-radius:12px; padding:10px 12px; min-width:120px; text-align:center }
+.mini span{ display:block; font-size:14px; opacity:.7 }
+.mini strong{ display:block; font-size:16px; margin-top:6px }
+
+.chat{
+  display:flex; flex-direction:column;
+  background: #ffffffaa;
+  border:1px solid rgba(11,61,96,0.08);
+  border-radius: var(--radius);
+  padding: 12px;
+  box-shadow: var(--shadow);
+}
+.messages{
+  height: 52vh; overflow:auto; padding: 10px;
+  display:flex; flex-direction:column; gap:10px;
+  scroll-behavior: smooth;
+}
+.message{ display:flex; gap:10px; align-items:flex-start }
+.avatar{ width:36px; height:36px; border-radius:50%; display:grid; place-items:center; font-size:18px }
+.avatar.user{ background: var(--blue); color:#083c61 }
+.avatar.bot{ background: var(--green); color:#08461f }
+.bubble{
+  background:#fff; border:1px solid rgba(11,61,96,0.08); border-radius: 14px; padding:10px 12px; max-width: 75%; box-shadow: var(--shadow);
+}
+.message.user .bubble{ background: linear-gradient(180deg, #ffffff, #f7fbff) }
+.message.bot .bubble{ background: linear-gradient(180deg, #ffffff, #f6fff6) }
+.meta{ font-size:11px; opacity:.6; margin-top:6px }
+
+.input-row{ display:flex; flex-direction:column; gap:10px; margin-top:8px }
+.input-group{ display:flex; gap:8px }
+.input-group input{
+  flex:1; padding:12px 14px; border-radius:12px; border:1px solid rgba(11,61,96,0.18);
+  outline:none; font-size:15px; background: #ffffffcc;
+}
+.input-group input:focus{ border-color: var(--blue) }
+.hints{ display:flex; gap:8px; flex-wrap:wrap }
+.hint{ border:none; padding:8px 12px; border-radius:999px; background: var(--yellow); color:#5b4a20; cursor:pointer }
+.hint:hover{ filter: brightness(.98) }
+
+.footer{ text-align:center; margin:12px 0; opacity:.7 }
+
+/* Tema: kahverengi vurgu */
+.message.weather-tip .bubble{ border-left: 6px solid var(--brown) }
+
+/* Responsive */
+@media (max-width: 740px){
+  .weather-right{ flex-wrap:wrap }
+  .mini{ min-width: 100px }
+  .messages{ height: 55vh }
+}
+/* Dark theme */
+body.dark-theme {
+  background: linear-gradient(180deg, #2c3e50, #34495e 40%, #2c3e50) !important;
+  color: #ecf0f1;
+}
+
+body.dark-theme .weather-card {
+  background: rgba(52, 73, 94, 0.8);
+  color: #ecf0f1;
+}
+
+body.dark-theme .message.bot .bubble {
+  background: #34495e;
+  color: #ecf0f1;
+}
+
+body.dark-theme input {
+  background: rgba(52, 73, 94, 0.8);
+  color: #ecf0f1;
+  border-color: #7f8c8d;
+}
